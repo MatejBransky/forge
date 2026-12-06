@@ -6,6 +6,13 @@ We borrow interaction patterns and proven engineering ideas, not code. Every
 external repository is read-only, pinned as a submodule where practical, and
 never imported by the product.
 
+## Generic creation foundations
+
+The first two modules are deliberately domain-free. Excalidraw and tldraw show
+how direct a generic 2D canvas can feel; Blender and three.js show the generic
+3D viewport expectations; Spline shows a friendly high-level 3D authoring feel.
+BIM then becomes a domain module, not the definition of the product.
+
 ## UI and interaction
 
 | Source | What we borrow | Link |

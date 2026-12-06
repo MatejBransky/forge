@@ -1,6 +1,6 @@
 # Roadmap
 
-Version: **0.1 (draft)**
+Version: **0.2 (draft)**
 Updated: 2026-12-06
 Status: awaiting alignment in GitHub Discussions.
 
@@ -9,129 +9,141 @@ adds a row to the change log at the bottom.
 
 ## Product outcome
 
-A browser-native BIM authoring platform that is quick enough for a rough
-brainstorm and precise enough for a real house: multi-storey, attic/mezzanine,
-walls, openings, stairs, roofs, furniture, materials, dimensions, constraints,
-drawings, site and rendering. Offline-first, AI-first, fully owned by the user,
-with project-specific UI shells and a replaceable kernel.
+A modular 2D/3D creation platform. Two generic foundations can be used alone or
+together. Domain modules add specific authoring experiences: architecture/BIM,
+sketching, notes, technical drawing, furniture, site, presentation, or custom
+verticals. Offline-first, AI-first, fully owned by the user, with replaceable
+UI shells and a replaceable geometry kernel.
 
 ## Milestones
 
 Each milestone is a vertical slice: it ends in a demo a person can try, not a
 layer waiting for another layer.
 
-### M0 — Foundation
+### M0 — Generic 2D/3D foundation
 
-**Outcome:** the platform can create, mutate, persist and render one object
-through the same command API as the UI and an agent.
+**Outcome:** a generic creation host can create, edit, query, persist, render
+and screenshot 2D and 3D objects through the same command API as an agent.
 
 - monorepo, strict CI, preview deployment, externals
 - kernel: units, ids, math, schemas
-- document + command bus + transactions + undo
-- storage: OPFS/IndexedDB, project ZIP, autosave
-- minimal shell with floating islands
-- 2D plan and 3D viewport for a box and a wall
-- command palette, selection, undo/redo
+- document: objects, transforms, metadata, relations, materials, commands,
+  transactions, undo, migrations
+- `core-2d`: canvas, point/line/rect/circle/polyline primitives, selection,
+  transform, groups, basic text
+- `core-3d`: scene, camera, primitive solids, mesh objects, transforms,
+  selection, basic materials, lights
+- metadata/property sets and material references; query API for objects,
+  materials and quantities
+- minimal editor shell, read-only viewer shell
+- module registry: entity types, tools, commands, queries, panels, renderers
 - headless command/query API and screenshot
+- storage: OPFS/IndexedDB, project ZIP, autosave
 
-**Demo:** a script creates a room from commands, saves it, reopens it, renders
-a screenshot, and the same document is visible in the UI.
+**Demo:** an agent creates a 2D sketch and a 3D scene, queries used materials,
+saves, reopens, renders screenshots, and the same document is visible in the UI.
 
-**Acceptance:** deterministic output, unit/browser tests, no console errors,
-offline reload works.
+**Acceptance:** deterministic output, unit/browser tests, offline reload, no
+console errors, 2D-only and 3D-only projects work.
 
-### M1 — One-storey apartment
+### M1 — Generic authoring
 
-**Outcome:** a real small apartment can be drawn and refined from scratch.
+**Outcome:** the 2D and 3D foundations are pleasant and complete enough to build
+domain modules on.
 
-- levels and a ground slab
+- 2D: paths, arcs, splines, text, images, groups, align/distribute, snapping,
+  generic annotations
+- 3D: booleans, extrude/revolve, fillet/chamfer/shell/mirror, feature tree,
+  generic transform gizmo, local/world axes, numeric input
+- generic property editor and metadata panels
+- material library basics, per-object and per-face assignment
+- module manifest, workspace manifest and registries
+- custom shell composition; viewer-only mode
+- AI recipes over generic 2D/3D objects
+- initial plugin SDK shape
+
+**Demo:** build a generic 2D diagram and a generic 3D object without any BIM
+module; switch to a custom minimal shell; query properties and materials.
+
+### M2 — First domain module: rooms and walls
+
+**Outcome:** the BIM domain module proves the generic foundation.
+
+- levels and ground slab
 - straight, arc and spline walls
 - generic door and window openings
 - room detection, area and perimeter
 - plan tools: select, move, rotate, point editing, marquee, snapping
-- dimensions: add, offset, inline edit, grid/wall snap
-- 3D: shaded, shaded edges, hidden line, wireframe; plan/3D switch
-- basic materials for wall/floor/ceiling
+- BIM dimensions: add, offset, inline edit, snap
+- 3D walls/openings; shaded/edges/wireframe; plan/3D switch
 - two workspaces: `Disposition` and `Walls`
 - save/load, SVG/PDF/PNG/GLB export
-- headless recipe: build the same apartment and capture a screenshot
+- headless recipe for the same apartment
 
-**Demo:** a 2+kk apartment with openings, dimensions, furniture placeholders and
-a printable plan.
+**Demo:** a 2+kk apartment with openings, dimensions and furniture placeholders.
 
 **Acceptance:** create the demo in under 10 minutes; 2D and 3D agree; dimensions
-survive save/load; mobile plan shell is usable.
+survive save/load; mobile plan shell is usable; the generic core has no BIM
+types.
 
-### M2 — Dimensions that drive geometry and constraints
+### M3 — Dimensions, constraints and driving geometry
 
-**Outcome:** the sketch behaves like a CAD sketch, not a collection of lines.
+**Outcome:** precise CAD-like control over 2D sketches and BIM dimensions.
 
-- 2D geometric constraints and dimensional constraints
-- driving dimensions, driven/reference dimensions
+- generic 2D constraint graph and solver adapter
+- geometric constraints and dimensional constraints
+- driving and driven dimensions
 - under/fully/over-constrained status and conflict diagnostics
-- solver in a worker; drag previews are debounced
-- grid and magnetic snapping toggles
-- booleans for simple cuts and joins
-- layers and groups for organisation
+- solver in a worker; debounced drag previews
+- magnetic snapping toggles
+- layers and groups
 
-**Demo:** change a width dimension and the connected walls move to satisfy the
-constraint network.
+**Demo:** change a width dimension and the connected walls move.
 
-### M3 — Multi-storey, stairs and roofs
-
-**Outcome:** a family house with more than one level and a roof.
+### M4 — Multi-storey, stairs and roofs
 
 - levels, mezzanine, attic
-- slabs with openings and edge profiles
+- slabs with openings
 - stairs: straight, L, U, spiral; landings, railings
 - roofs: flat, pitched, hip, valley, eave
-- vertical circulation validation and headroom rules
-- multi-storey 2D and 3D views
+- vertical validation and headroom
+- per-level 2D and whole-building 3D
 
 **Demo:** two-storey house with attic and stair.
 
-### M4 — Furniture, components and variants
-
-**Outcome:** furnishing is fast and parametric, not a mesh dump.
+### M5 — Assets, components and variants
 
 - GLB/glTF furniture and component import
 - parametric doors, windows, wardrobes with anchors/connectors
-- 3D gizmo: translate, rotate, scale, local/world axes, snap, numeric input
-- placement on walls, floors and other components
-- collision and clearance validation
-- room labels and rough-layout mode
-- variants and options
+- 3D gizmo with snap and numeric input in the BIM context
+- placement on walls, floors and components
+- collision/clearance validation
+- room labels, rough-layout mode, variants
 
-**Demo:** one rough layout, three furniture variants, validated clearances.
+**Demo:** one rough layout and three furniture variants.
 
-### M5 — Materials, site, light and rendering
+### M6 — Materials, site, light and rendering
 
-**Outcome:** the model reads as a place.
-
-- material library and wall/floor/roof layer build-ups
-- multiple surfaces per face or region
-- geolocation, orientation, sun path and weather
+- material library, wall/floor/roof layer build-ups
+- multiple surfaces per face/region
+- geolocation, orientation, sun path, weather
 - sky, panorama, terrain, vegetation
 - lights, shadows, reflections
-- render quality presets and visualisation
+- render presets and visualisation
 
-**Demo:** the house in clear/overcast/night conditions with materials and site.
+**Demo:** the house in clear/overcast/night conditions.
 
-### M6 — Drawings and print
-
-**Outcome:** the model produces a real drawing set.
+### M7 — Drawings and print
 
 - plan, section, elevation and detail views
-- dimensions, labels, levels, grids and title block
+- dimensions, labels, levels, grids, title block
 - sheet layout, scale and styles
 - PDF/SVG/PNG export
 - revisions and issue sets
 
 **Demo:** A3 plan + section + elevation exported as PDF.
 
-### M7 — Custom workspaces, scripts and AI recipes
-
-**Outcome:** a project can define its own focused interface and automation.
+### M8 — Custom workspaces, scripts and AI recipes
 
 - workspace manifest and runtime
 - project-specific tools, palette and inspector panels
@@ -139,12 +151,11 @@ constraint network.
 - custom commands composed from core commands
 - AI recipes over the command/query API
 - mobile-focused shells for specific tasks
+- viewer/custom editor distributions
 
-**Demo:** a `Kitchen` workspace with a script that generates a cabinet run.
+**Demo:** a `Kitchen` workspace and a plugin that generates a cabinet run.
 
-### M8 — Rules, approvals, comments and revisions
-
-**Outcome:** the platform can guard quality and collaboration.
+### M9 — Rules, approvals, comments and revisions
 
 - rule packs with severity, priority, scope and role
 - approvals for blocked high-severity actions
@@ -152,58 +163,60 @@ constraint network.
 - revisions, compare and restore
 - audit trail of commands and approvals
 
-**Demo:** AI proposes a prohibited change, the rule blocks it, a reviewer
-approves an exception, and the revision is recorded.
+**Demo:** AI proposes a prohibited change, a rule blocks it, a reviewer approves
+an exception, and the revision is recorded.
 
 ## Dependencies
 
 | Track | Depends on | Can start |
 | --- | --- | --- |
-| Kernel/document/commands | — | immediately |
-| Storage/offline | document schema | after kernel |
-| UI shell/workspaces | command/query contracts | after command API |
+| Kernel/document/metadata/commands | — | immediately |
+| `core-2d` | document + 2D geometry | after kernel |
+| `core-3d` | document + geometry/render | after kernel |
+| UI shell/viewer | command/query contracts | after command API |
 | Headless/MCP/screenshots | command/query contracts | after command API |
-| 2D geometry/snapping | geometry core | with mock document |
-| 3D viewport/display | render + geometry read models | with mock scene |
-| Walls/levels/openings | geometry kernel + BIM schema | M0 |
-| Dimensions/constraints | geometry + solver | solver spike parallel to M1 |
-| Drawings | 2D/3D read models | after M1 |
-| Assets/furniture | geometry + asset schema | after M1 |
-| Materials/render/site | renderer | after M1 |
+| Storage/offline | document schema | after kernel |
+| Module/workspace registry | command/query contracts | after document |
+| `modules/bim` | `core-2d`, `core-3d`, metadata | M1 |
+| Constraints/dimensions | 2D geometry + solver | solver spike parallel to M2 |
+| Drawings | 2D/3D read models | after M2 |
+| Assets/furniture | geometry + metadata | after M2 |
+| Materials/site/render | renderer + materials | after M2 |
 | Rules | document/commands | after command API |
-| Scripting | command API + plugin SDK | after M1 |
+| Scripting | module registry + API | after M1 |
 | CI/review/preview | repository | immediately |
 
 ## Parallel work
 
-- **Foundation wave:** repository/CI, kernel/document, UI shell, headless API,
-  storage, rules skeleton.
-- **Apartment wave:** BIM walls/openings, 2D tools, 3D display, dimensions,
-  drawing export, workspaces, test scenes.
-- **Research wave:** constraint solver spike and geometry kernel spike run in
-  parallel with the apartment wave.
-- **Later waves:** drawings and assets can start once the read models and
-  geometry are stable; materials/site after render; scripting after plugin SDK.
+- **Foundation wave:** repository/CI, kernel/document/metadata, `core-2d`,
+  `core-3d`, UI shell, headless API, storage, module registry.
+- **Generic authoring wave:** 2D paths/text/groups, 3D booleans/feature tree,
+  gizmo, properties, materials, custom shells.
+- **BIM wave:** walls/openings/levels, dimensions, drawings/export, workspaces.
+- **Research wave:** constraint solver and geometry kernel spikes run parallel
+  to M1/M2.
+- **Later:** assets, site/render, drawings, scripting, rules.
 
 ## Risks
 
-1. **Geometry kernel scope.** Full B-rep in the browser can consume the project.
-   Mitigation: semantic BIM + mesh kernel first, B-rep adapter later.
-2. **Constraint solver complexity.** Isolate behind an adapter; spike and test
-   before integration; check licenses.
-3. **Mobile authoring.** Full 3D editing on a phone is hard. Mitigation:
-   focused workspaces and a small set of high-value touch interactions.
-4. **Custom UI fragmentation.** Mitigation: design tokens, shared interaction
-   rules and a component registry; default workspaces stay excellent.
-5. **Offline + npm scripts.** Mitigation: build-time plugin bundles, local
-   dependency cache; no runtime npm fetch as a requirement.
-6. **AI reliability.** Mitigation: rules, approvals, command schemas, snapshots
-   and deterministic replay.
-7. **Scope creep.** Mitigation: one vertical slice at a time; parking lot in
-   `docs/requirements.md`.
+1. **Generic core becomes over-abstracted.** Mitigation: prove it with two real
+   foundations and one domain module before adding more extension points.
+2. **BIM leaks into the core.** Mitigation: dependency checks; `modules/bim` is
+   the only place with wall/level/opening semantics.
+3. **Geometry kernel scope.** Mitigation: mesh-first hybrid, B-rep adapter later.
+4. **Constraint solver complexity.** Mitigation: adapter, license check, spike.
+5. **Mobile authoring.** Mitigation: focused workspaces and high-value touch
+   interactions, not a shrunken desktop ribbon.
+6. **Custom UI fragmentation.** Mitigation: design tokens, shared interaction
+   rules, component registry, excellent default shells.
+7. **Offline + npm scripts.** Mitigation: build-time plugin bundles and a local
+   dependency cache.
+8. **AI reliability.** Mitigation: rules, approvals, schema, snapshots, replay.
+9. **Scope creep.** Mitigation: one vertical slice at a time; parking lot.
 
 ## Change log
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 0.1 draft | 2026-12-06 | Initial milestones, dependencies, risks and parallel tracks. |
+| 0.1 draft | 2026-12-06 | Initial BIM-first milestones. |
+| 0.2 draft | 2026-12-06 | Reframed around generic 2D/3D foundations and domain modules; BIM moved to M2. |

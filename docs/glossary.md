@@ -3,6 +3,26 @@
 Status: **draft**, pending alignment in the glossary discussion. Terms are
 canonical in code, docs, commands and UI once accepted.
 
+## Foundation and modules
+
+| Term | Meaning |
+| --- | --- |
+| Foundation module | A generic capability with no domain assumptions. The first two are `core-2d` and `core-3d`. |
+| Domain module | A specific authoring experience built on the foundations: BIM, notes, drawings, furniture, site. |
+| Module manifest | The declaration of what a module adds: entity types, commands, queries, tools, panels, workspaces, renderers, importers, rules. |
+| Host | The application shell that loads a set of modules. Editor, viewer and custom shells are hosts. |
+| Viewer | A host or mode that loads a document read-only or with a reduced command set. |
+| Editor shell | A host that composes authoring modules and workspaces. |
+| Scene 2D | The generic 2D part of a project: shapes, paths, text, images, groups, annotations. |
+| Scene 3D | The generic 3D part of a project: solids, meshes, curves, materials, lights, cameras. |
+| Object / Entity | A user-facing object; its document record. Use “object” in UI and “entity” in code when precision matters. |
+| Primitive | A generic geometry value: point, line, polyline, arc, spline, circle, rectangle, polygon, box, sphere, cylinder, mesh. |
+| Metadata | Typed descriptive data attached to an object: tags, property sets, source, units, relations. |
+| Property set | A named group of typed properties, e.g. structural, thermal, acoustic, fire, cost, custom. |
+| Material reference | A link from an object or a face/region to a material in the library. |
+| Physical properties | Optional material or object properties: density, mass, thermal conductivity, acoustic, fire class. |
+| Takeoff | An aggregate query over materials, quantities, areas or counts. |
+
 ## Project and document
 
 | Term | Meaning |

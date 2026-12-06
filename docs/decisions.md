@@ -4,29 +4,30 @@ Status: living document. Update whenever a discussion is created, accepted or su
 
 | Thread | Category | Status | Link |
 | --- | --- | --- | --- |
-| Start here | General | Entry point | [#23](https://github.com/MatejBransky/storey/discussions/23) |
-| Naming | General | Open | [#22](https://github.com/MatejBransky/storey/discussions/22) |
-| ADR-0001 Product scope | Ideas | Proposed | [#1](https://github.com/MatejBransky/storey/discussions/1) |
-| ADR-0002 Architecture | Ideas | Proposed | [#2](https://github.com/MatejBransky/storey/discussions/2) |
-| ADR-0003 Document/commands | Ideas | Proposed | [#3](https://github.com/MatejBransky/storey/discussions/3) |
-| ADR-0004 Geometry kernel | Ideas | Proposed | [#4](https://github.com/MatejBransky/storey/discussions/4) |
-| ADR-0008 AI/headless | Ideas | Proposed | [#8](https://github.com/MatejBransky/storey/discussions/8) |
-| ADR-0009 Offline/storage | Ideas | Proposed | [#9](https://github.com/MatejBransky/storey/discussions/9) |
-| ADR-0007 Scripting | Ideas | Proposed | [#7](https://github.com/MatejBransky/storey/discussions/7) |
-| ADR-0006 UI/mobile | Ideas | Proposed | [#6](https://github.com/MatejBransky/storey/discussions/6) |
-| ADR-0005 Dimensions/constraints | Ideas | Proposed | [#5](https://github.com/MatejBransky/storey/discussions/5) |
-| ADR-0010 BIM core | Ideas | Proposed | [#10](https://github.com/MatejBransky/storey/discussions/10) |
-| ADR-0011 Storeys/stairs/roofs | Ideas | Proposed | [#11](https://github.com/MatejBransky/storey/discussions/11) |
-| ADR-0012 Assets/components | Ideas | Proposed | [#12](https://github.com/MatejBransky/storey/discussions/12) |
-| ADR-0013 Materials/site/render | Ideas | Proposed | [#13](https://github.com/MatejBransky/storey/discussions/13) |
-| ADR-0014 Drawings/export | Ideas | Proposed | [#14](https://github.com/MatejBransky/storey/discussions/14) |
-| ADR-0015 Rules/governance | Ideas | Proposed | [#15](https://github.com/MatejBransky/storey/discussions/15) |
-| ADR-0016 Repo/CI/GitHub | Ideas | Proposed | [#16](https://github.com/MatejBransky/storey/discussions/16) |
-| ADR-0017 Slice 1 | Ideas | Proposed | [#21](https://github.com/MatejBransky/storey/discussions/21) |
-| Glossary | General | Draft | [#17](https://github.com/MatejBransky/storey/discussions/17) |
-| Roadmap | General | Draft 0.1 | [#18](https://github.com/MatejBransky/storey/discussions/18) |
-| Requirements coverage | General | Draft | [#19](https://github.com/MatejBransky/storey/discussions/19) |
-| Inspiration/externals | General | Draft | [#20](https://github.com/MatejBransky/storey/discussions/20) |
+| Start here | General | Entry point | [#23](https://github.com/MatejBransky/forge/discussions/23) |
+| ADR-0018 Generic 2D/3D foundation | Ideas | Proposed | [#24](https://github.com/MatejBransky/forge/discussions/24) |
+| ADR-0001 Product scope | Ideas | Proposed | [#1](https://github.com/MatejBransky/forge/discussions/1) |
+| ADR-0002 Kernel/modules/hosts | Ideas | Proposed | [#2](https://github.com/MatejBransky/forge/discussions/2) |
+| ADR-0003 Document/metadata/commands | Ideas | Proposed | [#3](https://github.com/MatejBransky/forge/discussions/3) |
+| ADR-0004 Geometry foundation | Ideas | Proposed | [#4](https://github.com/MatejBransky/forge/discussions/4) |
+| ADR-0008 AI/headless | Ideas | Proposed | [#8](https://github.com/MatejBransky/forge/discussions/8) |
+| ADR-0009 Offline/storage | Ideas | Proposed | [#9](https://github.com/MatejBransky/forge/discussions/9) |
+| ADR-0007 Scripting | Ideas | Proposed | [#7](https://github.com/MatejBransky/forge/discussions/7) |
+| ADR-0006 UI hosts/mobile | Ideas | Proposed | [#6](https://github.com/MatejBransky/forge/discussions/6) |
+| ADR-0005 Dimensions/constraints | Ideas | Proposed | [#5](https://github.com/MatejBransky/forge/discussions/5) |
+| ADR-0010 BIM module | Ideas | Proposed | [#10](https://github.com/MatejBransky/forge/discussions/10) |
+| ADR-0011 Storeys/stairs/roofs | Ideas | Proposed | [#11](https://github.com/MatejBransky/forge/discussions/11) |
+| ADR-0012 Assets/components | Ideas | Proposed | [#12](https://github.com/MatejBransky/forge/discussions/12) |
+| ADR-0013 Materials/site/render | Ideas | Proposed | [#13](https://github.com/MatejBransky/forge/discussions/13) |
+| ADR-0014 Drawings/export | Ideas | Proposed | [#14](https://github.com/MatejBransky/forge/discussions/14) |
+| ADR-0015 Rules/governance | Ideas | Proposed | [#15](https://github.com/MatejBransky/forge/discussions/15) |
+| ADR-0016 Repo/CI/GitHub | Ideas | Proposed | [#16](https://github.com/MatejBransky/forge/discussions/16) |
+| ADR-0017 First domain slice | Ideas | Proposed | [#21](https://github.com/MatejBransky/forge/discussions/21) |
+| Glossary | General | Draft 0.2 | [#17](https://github.com/MatejBransky/forge/discussions/17) |
+| Roadmap | General | Draft 0.2 | [#18](https://github.com/MatejBransky/forge/discussions/18) |
+| Requirements coverage | General | Draft 0.2 | [#19](https://github.com/MatejBransky/forge/discussions/19) |
+| Inspiration/externals | General | Draft | [#20](https://github.com/MatejBransky/forge/discussions/20) |
+| Naming | General | Open | [#22](https://github.com/MatejBransky/forge/discussions/22) |
 
 ## Status values
 
