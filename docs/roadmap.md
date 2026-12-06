@@ -1,6 +1,6 @@
 # Roadmap
 
-Version: **0.3 (draft)**
+Version: **0.4 (draft)**
 Updated: 2026-12-06
 Status: awaiting alignment in GitHub Discussions.
 
@@ -39,7 +39,8 @@ and screenshot 2D and 3D objects through the same command API as an agent.
 - minimal editor shell, read-only viewer shell
 - module registry: entity types, tools, commands, queries, panels, renderers
 - `@utilize/machines`: XState v6 + `@xstate/effect` adapter, Stately CLI,
-  generated diagrams and machine registry
+  machine registry
+- Stately deep links via `github.stately.ai`; static viewer spike for GitHub Pages
 - `statelyai.json`, Stately Studio project link, PR/issue templates with Logic proof
 - headless command/query API and screenshot
 - storage: OPFS/IndexedDB, project ZIP, autosave
@@ -229,3 +230,4 @@ an exception, and the revision is recorded.
 | 0.1 draft | 2026-12-06 | Initial BIM-first milestones. |
 | 0.2 draft | 2026-12-06 | Reframed around generic 2D/3D foundations and domain modules; BIM moved to M2. |
 | 0.3 draft | 2026-12-06 | Added XState/Stately visual logic proofs and the `@utilize/*` package scope. |
+| 0.4 draft | 2026-12-07 | No v5 fallback; visual proofs live in issues/PRs; Stately GitHub deep links and static viewer spike. |

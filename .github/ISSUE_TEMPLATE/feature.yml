@@ -37,7 +37,7 @@ body:
         Machine: WallTool
         Source: modules/bim/src/machines/wall-tool.machine.ts
         Stately: https://stately.ai/...
-        Diagram: docs/machines/bim/wall-tool.svg
+        Diagram: Mermaid or screenshot attached to this issue
         Scenarios: first point, chain, close, cancel
     validations:
       required: true

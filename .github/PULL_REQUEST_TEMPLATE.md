@@ -11,13 +11,13 @@ What behaviour changed? Include screenshots or a short recording where useful.
 - Machine(s):
 - Source path(s):
 - Stately link:
-- Diagram (committed or Mermaid):
+- Diagram (Mermaid/screenshot attached to this PR):
 - Scenarios covered:
 - Tests:
 
 - [ ] The document is not duplicated in machine context.
 - [ ] Pure geometry/math stayed as pure functions.
-- [ ] Generated diagrams are up to date.
+- [ ] The Stately link points at the PR head SHA.
 - [ ] `statelyai diff` / machine tests pass.
 
 ## Demo

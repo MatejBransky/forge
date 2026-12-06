@@ -1,6 +1,6 @@
 # Requirement coverage
 
-Status: **draft**, version 0.3. This table exists so a requirement cannot quietly
+Status: **draft**, version 0.4. This table exists so a requirement cannot quietly
 disappear. A row may point to a discussion, an ADR or a milestone.
 
 ## Product outcome
@@ -22,8 +22,8 @@ furniture, site design, custom editors, viewers and future verticals.
 | Generic | Physical properties (density, mass, thermal, acoustic, fire) | `metadata`/`materials` | M1 |
 | Generic | Module manifest, registries, custom shells, viewer, editor | `ui`/`api` | M0/M1 |
 | Generic | Everything callable with AI, headless, screenshots and history | `api` | M0 |
-| Generic | All behavioural logic in explicit state machines | `@utilize/machines` | M0/M1 |
-| Generic | Visual machine proof in every discussion, issue and PR | Stately/CI | M0 |
+| Generic | Complex behavioural logic in explicit state machines; simple code stays simple | `@utilize/machines` | M0/M1 |
+| Generic | Visual machine proof attached to every discussion, issue and PR; no generated docs | Stately/CI | M0 |
 | Generic | Packages and modules under the `@utilize/*` npm scope | packages | M0 |
 | Generic | Notes/whiteboard as a domain module | `modules/notes` | M1/M8 |
 | Precision | Exact dimensions anywhere, aligned/horizontal/vertical | `modules/bim` + constraints | M2/M3 |

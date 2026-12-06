@@ -1,6 +1,6 @@
 # Glossary
 
-Status: **draft**, version 0.3, pending alignment in the glossary discussion. Terms are
+Status: **draft**, version 0.4, pending alignment in the glossary discussion. Terms are
 canonical in code, docs, commands and UI once accepted.
 
 ## Foundation and modules
@@ -14,7 +14,7 @@ canonical in code, docs, commands and UI once accepted.
 | Package scope | The npm namespace for the platform: `@utilize/*`. |
 | State machine | An explicit, finite behaviour model with states, transitions, guards and effects. Most behavioural logic uses one. |
 | Machine registry | The module manifest entry that declares machines and their visual links. |
-| Visual logic proof | The Stately link, generated Mermaid/SVG, scenarios and traces attached to a discussion, issue or PR. |
+| Visual logic proof | The Stately link, Mermaid/SVG or screenshots, scenarios and traces attached to a discussion, issue or PR. Not a permanent generated docs set. |
 | Actor | A running instance of a state machine or other logic. |
 | Snapshot | A machine's current state, context and status at one point in time. |
 | Transition | A permitted event-driven move between machine states. |

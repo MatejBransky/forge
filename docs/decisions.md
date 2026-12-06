@@ -24,9 +24,9 @@ Status: living document. Update whenever a discussion is created, accepted or su
 | ADR-0015 Rules/governance | Ideas | Proposed | [#15](https://github.com/MatejBransky/forge/discussions/15) |
 | ADR-0016 Repo/CI/GitHub | Ideas | Proposed | [#16](https://github.com/MatejBransky/forge/discussions/16) |
 | ADR-0017 First domain slice | Ideas | Proposed | [#21](https://github.com/MatejBransky/forge/discussions/21) |
-| Glossary | General | Draft 0.3 | [#17](https://github.com/MatejBransky/forge/discussions/17) |
-| Roadmap | General | Draft 0.3 | [#18](https://github.com/MatejBransky/forge/discussions/18) |
-| Requirements coverage | General | Draft 0.3 | [#19](https://github.com/MatejBransky/forge/discussions/19) |
+| Glossary | General | Draft 0.4 | [#17](https://github.com/MatejBransky/forge/discussions/17) |
+| Roadmap | General | Draft 0.4 | [#18](https://github.com/MatejBransky/forge/discussions/18) |
+| Requirements coverage | General | Draft 0.4 | [#19](https://github.com/MatejBransky/forge/discussions/19) |
 | Inspiration/externals | General | Draft | [#20](https://github.com/MatejBransky/forge/discussions/20) |
 | Naming | General | Open | [#22](https://github.com/MatejBransky/forge/discussions/22) |
 

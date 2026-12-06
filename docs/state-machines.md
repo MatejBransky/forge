@@ -1,6 +1,6 @@
 # State machines and visual logic proofs
 
-Status: **draft policy** · Version 0.1 · Decision thread: [ADR-0019](https://github.com/MatejBransky/forge/discussions/25)
+Status: **draft policy** · Version 0.2 · Decision thread: [ADR-0019](https://github.com/MatejBransky/forge/discussions/25)
 
 ## Why
 
@@ -55,10 +55,11 @@ must not duplicate the document.
 ## Runtime
 
 - XState v6 beta with `@xstate/effect` behind the `@utilize/machines` adapter.
+  This is the accepted choice; there is no v5 fallback.
 - Effect services own IO, clocks, tracing and resource lifetime.
-- Pin exact versions; the integration is experimental.
-- If v6/Stately support blocks delivery, the adapter allows an XState v5
-  fallback without rewriting every machine.
+- Pin exact versions; the integration is experimental but intentional.
+- Right-size the model: complex stateful behaviour becomes a machine; simple,
+  linear code stays as it is. We do not wrap every function in a machine.
 - Machine source is TypeScript, co-located with its module:
   `packages/core-2d/src/machines/select.machine.ts`,
   `modules/bim/src/machines/wall-tool.machine.ts`.
@@ -72,11 +73,30 @@ must not duplicate the document.
 5. `@statelyai/sdk` embeds the editor and inspector in a dev-only Logic panel.
 6. Every machine has an `@statelyai` id when linked.
 
-Generated Mermaid and SVG diagrams live in `docs/machines/` and are committed.
-They render in GitHub and make the behaviour reviewable even without a Studio
-account.
+### Linking a machine in a PR or issue
+
+Stately can open a machine directly from a GitHub file:
+
+```text
+https://github.stately.ai/<owner>/<repo>/blob/<branch-or-sha>/<path>
+```
+
+For a PR, use the head SHA so the link is stable. Stately documents that the
+import works for files in any branch, private/public repository and pull
+request. This is the primary review link.
+
+### When Stately access is not available
+
+A Stately account/GitHub access may be required. The fallback is a **static
+machine gallery** on GitHub Pages or Vercel, built from the same machine source
+at build time. It can show Mermaid/SVG or a read-only `@statelyai/sdk` viewer.
+This is a spike in M0, not a committed per-machine documentation set.
 
 ## Required visual proof in a discussion, issue or PR
+
+Visual artefacts belong to the discussion/issue/PR, not to a permanent
+per-machine docs folder. The codebase holds machine source and only stable
+architecture-level diagrams. This avoids stale generated docs.
 
 Use this block:
 
@@ -84,8 +104,8 @@ Use this block:
 ## Logic
 - Machine: `WallTool`
 - Source: `modules/bim/src/machines/wall-tool.machine.ts`
-- Stately: <link>
-- Diagram: `docs/machines/bim/wall-tool.svg` (or Mermaid below)
+- Stately: https://github.stately.ai/MatejBransky/forge/blob/<head-sha>/modules/bim/src/machines/wall-tool.machine.ts
+- Diagram: Mermaid or screenshot attached to this issue/PR
 - Scenarios: first point, chain, close room, cancel, invalid snap
 - Tests: `pnpm machines:test --filter wall-tool`
 ```
@@ -96,17 +116,18 @@ For a PR add:
 - a short recording of the interaction
 - the test paths that cover the changed states
 - confirmation that the document was not duplicated in machine context
+- confirmation that no generated per-machine diagram was committed
 
 ## CI
 
 - `statelyai scan` — every machine is discoverable.
 - `statelyai diff ... --fail-on-changes` — local source vs Studio semantics.
-- `machines:check` — compile machines, export diagrams, fail on stale diagrams.
+- `machines:check` — compile machines and check the Stately links.
 - `machines:test` — model-based tests for reachable states, guards, terminal
   states, cancellation and error paths.
 - Playwright/browser tests drive the real UI and assert machine snapshots.
-- A PR comment may publish the generated Mermaid diagram; the committed file
-  remains the source of truth.
+- A PR comment publishes the generated Mermaid diagram and Stately link; nothing
+  generated is committed to the docs tree.
 
 ## Example: wall tool
 

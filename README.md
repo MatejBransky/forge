@@ -28,7 +28,7 @@ boundaries and roadmap are being aligned in GitHub Discussions first.
 
 - [Start here discussion](https://github.com/MatejBransky/forge/discussions/23)
 - [All discussions](https://github.com/MatejBransky/forge/discussions)
-- [Roadmap v0.3](docs/roadmap.md)
+- [Roadmap v0.4](docs/roadmap.md)
 - [Packages and npm scope](docs/packages.md)
 - [Glossary](docs/glossary.md)
 - [ADR process](docs/adr/README.md)
