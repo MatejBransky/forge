@@ -20,8 +20,8 @@ that later become acceptance criteria.
 ## Alternatives considered
 
 | Alternative | Why not |
-| --- | --- |
-| … | … |
+| ----------- | ------- |
+| …           | …       |
 
 ## Consequences
 

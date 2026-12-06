@@ -1,7 +1,7 @@
 name: Feature or vertical slice
 description: A user-visible capability, module or vertical slice.
-title: "[Feature] "
-labels: ["feature"]
+title: '[Feature] '
+labels: ['feature']
 body:
   - type: markdown
     attributes:

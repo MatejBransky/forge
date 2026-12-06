@@ -1,0 +1,26 @@
+{
+	"name": "@utilize/core-2d",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Generic 2D scene primitives, tools and snapping.",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"check:types": "tsc --noEmit",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@utilize/kernel": "workspace:*"
+	},
+	"devDependencies": {
+		"@total-typescript/tsconfig": "catalog:",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

@@ -23,8 +23,10 @@ a viewer, a custom editor, or a completely different vertical.
 
 ## Status
 
-**Pre-implementation.** No application code yet. The architecture, module
-boundaries and roadmap are being aligned in GitHub Discussions first.
+**Monorepo skeleton.** The workspace, checks, browser tests, benchmark and
+preview workflow are in place. Product features and the first state machine are
+still ahead; architecture and module boundaries are aligned in GitHub
+Discussions first.
 
 - [Start here discussion](https://github.com/MatejBransky/forge/discussions/23)
 - [All discussions](https://github.com/MatejBransky/forge/discussions)
@@ -36,6 +38,26 @@ boundaries and roadmap are being aligned in GitHub Discussions first.
 - [Requirement coverage](docs/requirements.md)
 - [Inspiration and externals](docs/inspiration.md)
 - [State machines and visual proofs](docs/state-machines.md)
+
+## Development
+
+```sh
+pnpm install
+pnpm dev          # http://localhost:5173
+pnpm verify       # build, format, lint, types, unit tests
+pnpm test:browser # real Chromium through Playwright
+pnpm bench        # Vitest benchmarks
+pnpm fallow       # architecture, dead code and boundary checks
+```
+
+The first slice is the generic 2D/3D foundation. The app is a minimal Effect UI
+shell until that slice lands.
+
+### Preview deployments
+
+A pull request gets a Vercel preview only when the **Preview** label is added.
+The workflow requires `VERCEL_TOKEN`, `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
+repository secrets.
 
 ## Platform and package scope
 
