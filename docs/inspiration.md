@@ -48,6 +48,9 @@ BIM then becomes a domain module, not the definition of the product.
 | Source | What we borrow | Link |
 | --- | --- | --- |
 | Effect | Typed services, layers, schemas, errors, concurrency | https://github.com/Effect-TS/effect |
+| XState / Stately | Explicit state machines, visual editor, live inspector, semantic diffing | https://stately.ai/docs/xstate/v6/effect/quick-start |
+| `statelyai` CLI | Scan, open, push/pull, diff and visual source writeback | https://stately.ai/docs/packages/cli |
+| `@statelyai/sdk` | Embeddable editor, inspector and Mermaid export | https://stately.ai/docs/packages/sdk |
 | OpenCode | Agent runtime, MCP tooling, command execution patterns | https://github.com/sst/opencode |
 | Vite / Vitest / Playwright | Build, unit, browser and visual testing | https://vite.dev, https://vitest.dev, https://playwright.dev |
 | oxlint / oxfmt / Fallow | Fast lint, format and architecture checks | https://oxc.rs, https://fallow.tools |

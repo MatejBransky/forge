@@ -28,12 +28,22 @@ boundaries and roadmap are being aligned in GitHub Discussions first.
 
 - [Start here discussion](https://github.com/MatejBransky/forge/discussions/23)
 - [All discussions](https://github.com/MatejBransky/forge/discussions)
-- [Roadmap v0.2](docs/roadmap.md)
+- [Roadmap v0.3](docs/roadmap.md)
+- [Packages and npm scope](docs/packages.md)
 - [Glossary](docs/glossary.md)
 - [ADR process](docs/adr/README.md)
 - [Decision index](docs/decisions.md)
 - [Requirement coverage](docs/requirements.md)
 - [Inspiration and externals](docs/inspiration.md)
+- [State machines and visual proofs](docs/state-machines.md)
+
+## Platform and package scope
+
+All platform and module packages live under the npm scope **`@utilize/*`**:
+`@utilize/core-2d`, `@utilize/core-3d`, `@utilize/module-bim`,
+`@utilize/module-drawings`, `@utilize/machines`, and so on. The repository/
+product name can stay Forge; the scope names capabilities, not one vertical.
+See [docs/packages.md](docs/packages.md).
 
 ## Principles
 
@@ -54,8 +64,10 @@ boundaries and roadmap are being aligned in GitHub Discussions first.
    network is optional.
 8. **AI has the same API as a person.** Commands, queries, screenshots,
    validation and approvals work headless.
-9. **Vertical slices.** Every milestone ends in a usable scenario, not a layer
-   waiting for five more layers.
+9. **Behaviour is explicit.** Interaction and workflow logic lives in XState
+   machines with a Stately visual proof; pure geometry and math stay pure.
+10. **Vertical slices.** Every milestone ends in a usable scenario, not a layer
+    waiting for five more layers.
 
 ## Planned repository shape
 
@@ -65,25 +77,26 @@ apps/headless      CLI and agent runtime
 apps/viewer        read-only or limited viewer host
 apps/bridge        MCP/HTTP bridge
 
-packages/kernel    units, ids, math, schemas
-packages/document  object graph, metadata, commands, history, migrations
-packages/core-2d   generic 2D scene, primitives, tools, snapping
-packages/core-3d   generic 3D scene, primitives, transforms, display
-packages/metadata  property sets, tags, relations, queries
-packages/materials materials, surfaces, physical properties
-packages/geometry  2D/3D geometry and kernel adapters
-packages/ui        shell, workspaces, components, tokens
-packages/storage   OPFS/IndexedDB, snapshots, ZIP
-packages/api       command/query contracts, MCP, headless API
-packages/rules     validation, severity, roles, approvals
+packages/kernel    @utilize/kernel
+packages/document  @utilize/document
+packages/core-2d   @utilize/core-2d
+packages/core-3d   @utilize/core-3d
+packages/metadata  @utilize/metadata
+packages/machines  @utilize/machines
+packages/materials @utilize/materials
+packages/geometry  @utilize/geometry
+packages/ui        @utilize/ui
+packages/storage   @utilize/storage
+packages/api       @utilize/api
+packages/rules     @utilize/rules
 
-modules/bim        levels, walls, openings, spaces, stairs, roofs
-modules/notes      whiteboard/annotation tools
-modules/drawings   sheets, dimensions, print
-modules/assets     furniture, components, anchors
-modules/site       terrain, sun, weather, panorama, vegetation
-modules/render     visualisation presets
-modules/scripting  TS plugin SDK
+modules/bim        @utilize/module-bim
+modules/notes      @utilize/module-notes
+modules/drawings   @utilize/module-drawings
+modules/assets     @utilize/module-assets
+modules/site       @utilize/module-site
+modules/render     @utilize/module-visualization
+modules/scripting  @utilize/module-scripting
 externals/         read-only inspiration repositories
 docs/              ADRs, roadmap, glossary, architecture
 ```

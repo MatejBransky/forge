@@ -37,6 +37,14 @@ that later become acceptance criteria.
 
 - …
 
+## Logic and state machines
+
+- Machines:
+- Source paths:
+- Stately links:
+- Diagrams:
+- Model-based / browser test scenarios:
+
 ## Inspiration and references
 
 - …

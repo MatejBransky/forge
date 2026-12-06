@@ -1,0 +1,78 @@
+name: Feature or vertical slice
+description: A user-visible capability, module or vertical slice.
+title: "[Feature] "
+labels: ["feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep this issue testable. A feature that cannot be demonstrated end to end is not ready.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should a person be able to do after this lands?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Included behaviour, modules and commands.
+    validations:
+      required: true
+  - type: textarea
+    id: logic
+    attributes:
+      label: Logic and state machines
+      description: Machine names, source paths, Stately links and diagrams. Required for any interaction or workflow.
+      placeholder: |
+        Machine: WallTool
+        Source: modules/bim/src/machines/wall-tool.machine.ts
+        Stately: https://stately.ai/...
+        Diagram: docs/machines/bim/wall-tool.svg
+        Scenarios: first point, chain, close, cancel
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance scenarios
+      description: Concrete steps and expected results, including mobile where relevant.
+    validations:
+      required: true
+  - type: input
+    id: demo
+    attributes:
+      label: Demo
+      description: How will this be shown in a PR?
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: ADRs, modules, commands or issues that must land first.
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+      description: What is explicitly not part of this issue?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Readiness
+      options:
+        - label: The visual logic proof exists or will be added in the first commit.
+          required: true
+        - label: The acceptance scenario can be tested in a browser or headless.
+          required: true
+        - label: The issue does not duplicate the document in machine context.
+          required: true

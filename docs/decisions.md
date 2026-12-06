@@ -6,6 +6,7 @@ Status: living document. Update whenever a discussion is created, accepted or su
 | --- | --- | --- | --- |
 | Start here | General | Entry point | [#23](https://github.com/MatejBransky/forge/discussions/23) |
 | ADR-0018 Generic 2D/3D foundation | Ideas | Proposed | [#24](https://github.com/MatejBransky/forge/discussions/24) |
+| ADR-0019 State machines and Stately | Ideas | Proposed | [#25](https://github.com/MatejBransky/forge/discussions/25) |
 | ADR-0001 Product scope | Ideas | Proposed | [#1](https://github.com/MatejBransky/forge/discussions/1) |
 | ADR-0002 Kernel/modules/hosts | Ideas | Proposed | [#2](https://github.com/MatejBransky/forge/discussions/2) |
 | ADR-0003 Document/metadata/commands | Ideas | Proposed | [#3](https://github.com/MatejBransky/forge/discussions/3) |
@@ -23,9 +24,9 @@ Status: living document. Update whenever a discussion is created, accepted or su
 | ADR-0015 Rules/governance | Ideas | Proposed | [#15](https://github.com/MatejBransky/forge/discussions/15) |
 | ADR-0016 Repo/CI/GitHub | Ideas | Proposed | [#16](https://github.com/MatejBransky/forge/discussions/16) |
 | ADR-0017 First domain slice | Ideas | Proposed | [#21](https://github.com/MatejBransky/forge/discussions/21) |
-| Glossary | General | Draft 0.2 | [#17](https://github.com/MatejBransky/forge/discussions/17) |
-| Roadmap | General | Draft 0.2 | [#18](https://github.com/MatejBransky/forge/discussions/18) |
-| Requirements coverage | General | Draft 0.2 | [#19](https://github.com/MatejBransky/forge/discussions/19) |
+| Glossary | General | Draft 0.3 | [#17](https://github.com/MatejBransky/forge/discussions/17) |
+| Roadmap | General | Draft 0.3 | [#18](https://github.com/MatejBransky/forge/discussions/18) |
+| Requirements coverage | General | Draft 0.3 | [#19](https://github.com/MatejBransky/forge/discussions/19) |
 | Inspiration/externals | General | Draft | [#20](https://github.com/MatejBransky/forge/discussions/20) |
 | Naming | General | Open | [#22](https://github.com/MatejBransky/forge/discussions/22) |
 

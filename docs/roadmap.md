@@ -1,6 +1,6 @@
 # Roadmap
 
-Version: **0.2 (draft)**
+Version: **0.3 (draft)**
 Updated: 2026-12-06
 Status: awaiting alignment in GitHub Discussions.
 
@@ -26,6 +26,7 @@ layer waiting for another layer.
 and screenshot 2D and 3D objects through the same command API as an agent.
 
 - monorepo, strict CI, preview deployment, externals
+- npm scope **`@utilize/*`**, Changesets, package boundary checks
 - kernel: units, ids, math, schemas
 - document: objects, transforms, metadata, relations, materials, commands,
   transactions, undo, migrations
@@ -37,11 +38,16 @@ and screenshot 2D and 3D objects through the same command API as an agent.
   materials and quantities
 - minimal editor shell, read-only viewer shell
 - module registry: entity types, tools, commands, queries, panels, renderers
+- `@utilize/machines`: XState v6 + `@xstate/effect` adapter, Stately CLI,
+  generated diagrams and machine registry
+- `statelyai.json`, Stately Studio project link, PR/issue templates with Logic proof
 - headless command/query API and screenshot
 - storage: OPFS/IndexedDB, project ZIP, autosave
 
 **Demo:** an agent creates a 2D sketch and a 3D scene, queries used materials,
 saves, reopens, renders screenshots, and the same document is visible in the UI.
+The 2D/3D selection and transform flows are machine-driven, with a Stately
+diagram linked from the PR.
 
 **Acceptance:** deterministic output, unit/browser tests, offline reload, no
 console errors, 2D-only and 3D-only projects work.
@@ -59,6 +65,7 @@ domain modules on.
 - material library basics, per-object and per-face assignment
 - module manifest, workspace manifest and registries
 - custom shell composition; viewer-only mode
+- machine-driven tools and gestures; Stately diagrams committed and tested
 - AI recipes over generic 2D/3D objects
 - initial plugin SDK shape
 
@@ -177,13 +184,14 @@ an exception, and the revision is recorded.
 | Headless/MCP/screenshots | command/query contracts | after command API |
 | Storage/offline | document schema | after kernel |
 | Module/workspace registry | command/query contracts | after document |
-| `modules/bim` | `core-2d`, `core-3d`, metadata | M1 |
+| `@utilize/module-bim` | `@utilize/core-2d`, `@utilize/core-3d`, metadata | M1 |
 | Constraints/dimensions | 2D geometry + solver | solver spike parallel to M2 |
 | Drawings | 2D/3D read models | after M2 |
 | Assets/furniture | geometry + metadata | after M2 |
 | Materials/site/render | renderer + materials | after M2 |
 | Rules | document/commands | after command API |
 | Scripting | module registry + API | after M1 |
+| Machines/Stately | command/query contracts | M0 |
 | CI/review/preview | repository | immediately |
 
 ## Parallel work
@@ -220,3 +228,4 @@ an exception, and the revision is recorded.
 | --- | --- | --- |
 | 0.1 draft | 2026-12-06 | Initial BIM-first milestones. |
 | 0.2 draft | 2026-12-06 | Reframed around generic 2D/3D foundations and domain modules; BIM moved to M2. |
+| 0.3 draft | 2026-12-06 | Added XState/Stately visual logic proofs and the `@utilize/*` package scope. |

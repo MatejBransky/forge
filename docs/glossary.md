@@ -1,16 +1,25 @@
 # Glossary
 
-Status: **draft**, pending alignment in the glossary discussion. Terms are
+Status: **draft**, version 0.3, pending alignment in the glossary discussion. Terms are
 canonical in code, docs, commands and UI once accepted.
 
 ## Foundation and modules
 
 | Term | Meaning |
 | --- | --- |
-| Foundation module | A generic capability with no domain assumptions. The first two are `core-2d` and `core-3d`. |
+| Foundation module | A generic capability with no domain assumptions. The first two are `@utilize/core-2d` and `@utilize/core-3d`. |
 | Domain module | A specific authoring experience built on the foundations: BIM, notes, drawings, furniture, site. |
 | Module manifest | The declaration of what a module adds: entity types, commands, queries, tools, panels, workspaces, renderers, importers, rules. |
 | Host | The application shell that loads a set of modules. Editor, viewer and custom shells are hosts. |
+| Package scope | The npm namespace for the platform: `@utilize/*`. |
+| State machine | An explicit, finite behaviour model with states, transitions, guards and effects. Most behavioural logic uses one. |
+| Machine registry | The module manifest entry that declares machines and their visual links. |
+| Visual logic proof | The Stately link, generated Mermaid/SVG, scenarios and traces attached to a discussion, issue or PR. |
+| Actor | A running instance of a state machine or other logic. |
+| Snapshot | A machine's current state, context and status at one point in time. |
+| Transition | A permitted event-driven move between machine states. |
+| Guard | A predicate that decides whether a transition is allowed. |
+| Stately | The visual editor/inspector used to review and edit machines. |
 | Viewer | A host or mode that loads a document read-only or with a reduced command set. |
 | Editor shell | A host that composes authoring modules and workspaces. |
 | Scene 2D | The generic 2D part of a project: shapes, paths, text, images, groups, annotations. |

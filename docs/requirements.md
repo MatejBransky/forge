@@ -1,6 +1,6 @@
 # Requirement coverage
 
-Status: **draft**, version 0.2. This table exists so a requirement cannot quietly
+Status: **draft**, version 0.3. This table exists so a requirement cannot quietly
 disappear. A row may point to a discussion, an ADR or a milestone.
 
 ## Product outcome
@@ -22,6 +22,9 @@ furniture, site design, custom editors, viewers and future verticals.
 | Generic | Physical properties (density, mass, thermal, acoustic, fire) | `metadata`/`materials` | M1 |
 | Generic | Module manifest, registries, custom shells, viewer, editor | `ui`/`api` | M0/M1 |
 | Generic | Everything callable with AI, headless, screenshots and history | `api` | M0 |
+| Generic | All behavioural logic in explicit state machines | `@utilize/machines` | M0/M1 |
+| Generic | Visual machine proof in every discussion, issue and PR | Stately/CI | M0 |
+| Generic | Packages and modules under the `@utilize/*` npm scope | packages | M0 |
 | Generic | Notes/whiteboard as a domain module | `modules/notes` | M1/M8 |
 | Precision | Exact dimensions anywhere, aligned/horizontal/vertical | `modules/bim` + constraints | M2/M3 |
 | Precision | Move a dimension line to improve readability | `modules/bim` | M2 |
@@ -67,6 +70,7 @@ furniture, site design, custom editors, viewers and future verticals.
 | Variants | Room labels, rough layouts, variants and brainstorming | `modules/bim`/assets | M2/M5 |
 | Platform | Offline-first, local project ownership | storage | M0 |
 | Platform | Modular/replaceable specialisations | module manifest | M0 |
+| Platform | Replaceable 2D/3D foundations and hosts | `@utilize/core-2d`/`core-3d` | M0 |
 | Platform | Effect TS, monorepo, strict CI, tests, bench, browser tests, fallow | repository | M0 |
 | Platform | GitHub issues, projects, milestones, discussions, PR previews | repository | M0 |
 | Platform | Versioned roadmap, glossary and accepted ADRs | docs | M0 |
