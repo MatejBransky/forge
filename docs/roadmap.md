@@ -176,24 +176,24 @@ an exception, and the revision is recorded.
 
 ## Dependencies
 
-| Track | Depends on | Can start |
-| --- | --- | --- |
-| Kernel/document/metadata/commands | — | immediately |
-| `core-2d` | document + 2D geometry | after kernel |
-| `core-3d` | document + geometry/render | after kernel |
-| UI shell/viewer | command/query contracts | after command API |
-| Headless/MCP/screenshots | command/query contracts | after command API |
-| Storage/offline | document schema | after kernel |
-| Module/workspace registry | command/query contracts | after document |
-| `@utilize/module-bim` | `@utilize/core-2d`, `@utilize/core-3d`, metadata | M1 |
-| Constraints/dimensions | 2D geometry + solver | solver spike parallel to M2 |
-| Drawings | 2D/3D read models | after M2 |
-| Assets/furniture | geometry + metadata | after M2 |
-| Materials/site/render | renderer + materials | after M2 |
-| Rules | document/commands | after command API |
-| Scripting | module registry + API | after M1 |
-| Machines/Stately | command/query contracts | M0 |
-| CI/review/preview | repository | immediately |
+| Track                             | Depends on                                       | Can start                   |
+| --------------------------------- | ------------------------------------------------ | --------------------------- |
+| Kernel/document/metadata/commands | —                                                | immediately                 |
+| `core-2d`                         | document + 2D geometry                           | after kernel                |
+| `core-3d`                         | document + geometry/render                       | after kernel                |
+| UI shell/viewer                   | command/query contracts                          | after command API           |
+| Headless/MCP/screenshots          | command/query contracts                          | after command API           |
+| Storage/offline                   | document schema                                  | after kernel                |
+| Module/workspace registry         | command/query contracts                          | after document              |
+| `@utilize/module-bim`             | `@utilize/core-2d`, `@utilize/core-3d`, metadata | M1                          |
+| Constraints/dimensions            | 2D geometry + solver                             | solver spike parallel to M2 |
+| Drawings                          | 2D/3D read models                                | after M2                    |
+| Assets/furniture                  | geometry + metadata                              | after M2                    |
+| Materials/site/render             | renderer + materials                             | after M2                    |
+| Rules                             | document/commands                                | after command API           |
+| Scripting                         | module registry + API                            | after M1                    |
+| Machines/Stately                  | command/query contracts                          | M0                          |
+| CI/review/preview                 | repository                                       | immediately                 |
 
 ## Parallel work
 
@@ -225,9 +225,9 @@ an exception, and the revision is recorded.
 
 ## Change log
 
-| Version | Date | Change |
-| --- | --- | --- |
-| 0.1 draft | 2026-12-06 | Initial BIM-first milestones. |
-| 0.2 draft | 2026-12-06 | Reframed around generic 2D/3D foundations and domain modules; BIM moved to M2. |
-| 0.3 draft | 2026-12-06 | Added XState/Stately visual logic proofs and the `@utilize/*` package scope. |
+| Version   | Date       | Change                                                                                               |
+| --------- | ---------- | ---------------------------------------------------------------------------------------------------- |
+| 0.1 draft | 2026-12-06 | Initial BIM-first milestones.                                                                        |
+| 0.2 draft | 2026-12-06 | Reframed around generic 2D/3D foundations and domain modules; BIM moved to M2.                       |
+| 0.3 draft | 2026-12-06 | Added XState/Stately visual logic proofs and the `@utilize/*` package scope.                         |
 | 0.4 draft | 2026-12-07 | No v5 fallback; visual proofs live in issues/PRs; Stately GitHub deep links and static viewer spike. |

@@ -1,0 +1,30 @@
+{
+	"name": "@utilize/app-studio",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc --noEmit && vite build",
+		"preview": "vite preview",
+		"check:types": "tsc --noEmit",
+		"test": "vitest run",
+		"test:browser": "vitest run --config vitest.browser.config.ts"
+	},
+	"dependencies": {
+		"@utilize/core-2d": "workspace:*",
+		"@utilize/core-3d": "workspace:*",
+		"@utilize/kernel": "workspace:*",
+		"@utilize/machines": "workspace:*",
+		"effect": "catalog:"
+	},
+	"devDependencies": {
+		"@total-typescript/tsconfig": "catalog:",
+		"@types/node": "catalog:",
+		"@vitest/browser-playwright": "catalog:",
+		"playwright": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

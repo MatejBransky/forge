@@ -1,0 +1,79 @@
+// Fallow configuration: https://fallow.tools/docs
+//
+// The project is layered: the kernel is dependency-free, the 2D/3D foundations
+// may use the kernel, and the app composes the foundations. Domain modules will
+// add their own zones as they appear.
+{
+	"$schema": "./node_modules/fallow/schema.json",
+	"minimumVersion": "3.53.0",
+
+	"failOnParseError": true,
+	"sealed": true,
+
+	"typeAware": {
+		"enabled": true,
+		"require": "best-effort",
+		"projects": [
+			"packages/kernel/tsconfig.json",
+			"packages/core-2d/tsconfig.json",
+			"packages/core-3d/tsconfig.json",
+			"packages/machines/tsconfig.json",
+			"apps/studio/tsconfig.json",
+		],
+	},
+
+	"boundaries": {
+		"zones": [
+			{ "name": "kernel", "patterns": ["packages/kernel/src/**"] },
+			{ "name": "core-2d", "patterns": ["packages/core-2d/src/**"] },
+			{ "name": "core-3d", "patterns": ["packages/core-3d/src/**"] },
+			{ "name": "machines", "patterns": ["packages/machines/src/**"] },
+			{ "name": "studio", "patterns": ["apps/studio/src/**"] },
+		],
+		"rules": [
+			{ "from": "kernel", "allow": [] },
+			{ "from": "core-2d", "allow": ["kernel"] },
+			{ "from": "core-3d", "allow": ["kernel"] },
+			{ "from": "machines", "allow": ["kernel"] },
+			{ "from": "studio", "allow": ["kernel", "core-2d", "core-3d", "machines"] },
+		],
+		"coverage": {
+			"requireAllFiles": true,
+			"allowUnmatched": [
+				"**/test/**",
+				"**/*.test.ts",
+				"**/*.config.ts",
+				"**/bench/**",
+				"apps/studio/index.html",
+				"**/dist/**",
+			],
+		},
+	},
+
+	"duplicates": {
+		"threshold": 0.05,
+		"ignore": ["**/test/**", "**/*.test.ts", "**/*.config.ts", "**/bench/**", "docs/**"],
+	},
+
+	"health": {
+		"maxCyclomatic": 12,
+		"maxCrap": 44,
+		"maxFileLines": 900,
+		"ignore": [
+			"**/test/**",
+			"**/*.test.ts",
+			"**/*.config.ts",
+			"**/bench/**",
+			"apps/studio/src/main.ts",
+		],
+	},
+
+	"overrides": [
+		{
+			"files": ["apps/studio/src/main.ts"],
+			"rules": {
+				"coverage-gaps": "off",
+			},
+		},
+	],
+}

@@ -1,0 +1,24 @@
+{
+	"name": "@utilize/kernel",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Units, identifiers and pure math primitives for the platform.",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./src/index.ts",
+			"default": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"check:types": "tsc --noEmit",
+		"test": "vitest run",
+		"bench": "vitest bench"
+	},
+	"devDependencies": {
+		"@total-typescript/tsconfig": "catalog:",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vitest": "catalog:"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"installCommand": "pnpm install --frozen-lockfile",
+	"buildCommand": "pnpm --filter @utilize/app-studio build",
+	"outputDirectory": "apps/studio/dist",
+	"git": {
+		"deploymentEnabled": {
+			"main": true,
+			"**": false
+		}
+	}
+}
