@@ -18,7 +18,8 @@ shared.
 **Pre-implementation.** No application code yet. The product, architecture and
 roadmap are being aligned in GitHub Discussions first.
 
-- [Discussions](https://github.com/MatejBransky/storey/discussions)
+- [Start here discussion](https://github.com/MatejBransky/storey/discussions/23)
+- [All discussions](https://github.com/MatejBransky/storey/discussions)
 - [Roadmap](docs/roadmap.md)
 - [Glossary](docs/glossary.md)
 - [Decision index](docs/decisions.md)
