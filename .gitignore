@@ -5,6 +5,9 @@ playwright-report/
 test-results/
 .vercel/
 .fallow/
+perf-out/
+perf-site/
+perf-history/
 .env
 .env.*
 .DS_Store

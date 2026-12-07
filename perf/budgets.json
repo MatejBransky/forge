@@ -1,0 +1,19 @@
+{
+	"$comment": "Hard budgets for CI. Bundle sizes are measured on the built dist; page numbers are smoke ceilings on a shared GitHub runner, not device targets. See perf/README.md.",
+	"targets": {
+		"app-studio": {
+			"path": "apps/studio/dist",
+			"bundle": {
+				"jsGzipKb": 90,
+				"cssGzipKb": 15,
+				"totalGzipKb": 120
+			},
+			"page": {
+				"firstPaintMs": 2000,
+				"loadMs": 4000,
+				"maxLongTaskMs": 250,
+				"heapMb": 300
+			}
+		}
+	}
+}

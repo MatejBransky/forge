@@ -15,7 +15,11 @@
 		"format": "oxfmt .",
 		"verify": "pnpm build && pnpm check:format && pnpm check:lint && pnpm check:types && pnpm test",
 		"fallow": "fallow",
-		"fallow:audit": "fallow audit"
+		"fallow:audit": "fallow audit",
+		"perf:bundle": "node scripts/perf/bundle.mjs",
+		"perf:smoke": "node scripts/perf/smoke.mjs",
+		"perf:record": "node scripts/perf/record.mjs",
+		"perf:site": "node scripts/perf/site.mjs"
 	},
 	"devDependencies": {
 		"@total-typescript/tsconfig": "catalog:",
@@ -24,6 +28,7 @@
 		"fallow-type-aware": "catalog:",
 		"oxfmt": "catalog:",
 		"oxlint": "catalog:",
+		"playwright": "catalog:",
 		"typescript": "catalog:",
 		"vitest": "catalog:"
 	},
