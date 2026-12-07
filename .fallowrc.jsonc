@@ -29,6 +29,7 @@
 			{ "name": "core-3d", "patterns": ["packages/core-3d/src/**"] },
 			{ "name": "machines", "patterns": ["packages/machines/src/**"] },
 			{ "name": "studio", "patterns": ["apps/studio/src/**"] },
+			{ "name": "tooling", "patterns": ["scripts/**"] },
 		],
 		"rules": [
 			{ "from": "kernel", "allow": [] },
@@ -36,6 +37,7 @@
 			{ "from": "core-3d", "allow": ["kernel"] },
 			{ "from": "machines", "allow": ["kernel"] },
 			{ "from": "studio", "allow": ["kernel", "core-2d", "core-3d", "machines"] },
+			{ "from": "tooling", "allow": [] },
 		],
 		"coverage": {
 			"requireAllFiles": true,
@@ -64,6 +66,7 @@
 			"**/*.test.ts",
 			"**/*.config.ts",
 			"**/bench/**",
+			"scripts/**",
 			"apps/studio/src/main.ts",
 		],
 	},

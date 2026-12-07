@@ -1,0 +1,76 @@
+{
+	"$comment": "Reference scenes published with every build. Scenes are procedural and seeded so the same URL renders the same project in CI, on a desktop and on a phone. Status ready means the scene exists in the app; planned means the entry is a target, not a demo yet.",
+	"version": 1,
+	"scenes": [
+		{
+			"id": "shell",
+			"title": "Empty shell",
+			"status": "ready",
+			"description": "The studio shell itself: no geometry, just the host, panels and the Effect UI counter.",
+			"modules": ["@utilize/app-studio"],
+			"seed": 1,
+			"profiles": ["desktop-view", "mobile-view"],
+			"expected": {}
+		},
+		{
+			"id": "apartment-1kk",
+			"title": "One-storey apartment",
+			"status": "planned",
+			"description": "First BIM slice: one storey, walls, openings, rooms, dimensions and a simple plan view.",
+			"modules": ["@utilize/module-bim", "@utilize/core-2d", "@utilize/core-3d"],
+			"seed": 11,
+			"profiles": ["desktop-view", "mobile-view", "mobile-edit", "embed"],
+			"expected": { "walls": 24, "openings": 9, "rooms": 4 }
+		},
+		{
+			"id": "walls-100",
+			"title": "100 walls",
+			"status": "planned",
+			"description": "Draw-call and batching baseline for repeated wall geometry.",
+			"modules": ["@utilize/core-3d"],
+			"seed": 21,
+			"profiles": ["desktop-view", "mobile-view"],
+			"expected": { "walls": 100 }
+		},
+		{
+			"id": "chairs-1000",
+			"title": "1000 chairs",
+			"status": "planned",
+			"description": "Instancing baseline: one imported chair asset, repeated one thousand times.",
+			"modules": ["@utilize/core-3d"],
+			"seed": 31,
+			"profiles": ["desktop-view", "mobile-view"],
+			"expected": { "instances": 1000 }
+		},
+		{
+			"id": "floors-10",
+			"title": "10 floors",
+			"status": "planned",
+			"description": "Level chunking and culling baseline for a small building.",
+			"modules": ["@utilize/module-bim", "@utilize/core-3d"],
+			"seed": 41,
+			"profiles": ["desktop-view", "mobile-view"],
+			"expected": { "floors": 10, "walls": 240 }
+		},
+		{
+			"id": "site-large",
+			"title": "Large site",
+			"status": "planned",
+			"description": "Streaming baseline: many small buildings, spatial index and distance LOD.",
+			"modules": ["@utilize/module-bim", "@utilize/core-3d"],
+			"seed": 51,
+			"profiles": ["desktop-view", "walkthrough"],
+			"expected": { "buildings": 200 }
+		},
+		{
+			"id": "embed-hero",
+			"title": "Embed hero",
+			"status": "planned",
+			"description": "Tiny page effect: thumbnail first, one small viewable payload, 3D on demand.",
+			"modules": ["@utilize/core-3d"],
+			"seed": 61,
+			"profiles": ["embed"],
+			"expected": { "bytes": 120000 }
+		}
+	]
+}

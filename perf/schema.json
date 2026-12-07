@@ -1,0 +1,69 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/MatejBransky/forge/perf/schema.json",
+	"title": "Forge performance record",
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"schemaVersion",
+		"source",
+		"device",
+		"scene",
+		"profile",
+		"commit",
+		"runAt",
+		"metrics",
+		"verdict"
+	],
+	"properties": {
+		"schemaVersion": { "const": 1 },
+		"source": { "enum": ["ci", "device", "external"] },
+		"device": { "type": "string", "minLength": 1 },
+		"scene": { "type": "string", "minLength": 1 },
+		"profile": { "type": "string", "minLength": 1 },
+		"commit": { "type": "string", "minLength": 7 },
+		"branch": { "type": "string" },
+		"runId": { "type": "string" },
+		"runAt": { "type": "string", "format": "date-time" },
+		"metrics": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"bundleGzipBytes": {
+					"type": "object",
+					"additionalProperties": { "type": "number", "minimum": 0 }
+				},
+				"bundleBrotliBytes": {
+					"type": "object",
+					"additionalProperties": { "type": "number", "minimum": 0 }
+				},
+				"firstPaintMs": { "type": "number", "minimum": 0 },
+				"loadMs": { "type": "number", "minimum": 0 },
+				"longTaskMs": { "type": "number", "minimum": 0 },
+				"heapBytes": { "type": "number", "minimum": 0 },
+				"drawCalls": { "type": "number", "minimum": 0 },
+				"triangles": { "type": "number", "minimum": 0 },
+				"frameP50Ms": { "type": "number", "minimum": 0 },
+				"frameP95Ms": { "type": "number", "minimum": 0 },
+				"onePercentLowFps": { "type": "number", "minimum": 0 },
+				"textureBytes": { "type": "number", "minimum": 0 },
+				"contextLosses": { "type": "number", "minimum": 0 }
+			}
+		},
+		"budget": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["id", "limit", "actual", "pass"],
+				"properties": {
+					"id": { "type": "string" },
+					"limit": { "type": "number" },
+					"actual": { "type": "number" },
+					"pass": { "type": "boolean" }
+				}
+			}
+		},
+		"verdict": { "enum": ["pass", "fail", "info"] }
+	}
+}
